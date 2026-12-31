@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6e9e8">
+<meta name="description" content="A small New Year place for Stella — blossoms, new growth, and moonlight.">
+<title>A New Beginning · 2027</title>
+<style>
+  :root{
+    --paper:#fbf5f0; --paper2:#f3e5e2; --ink:#352d32; --muted:#76666e;
+    --rose:#bd7e8d; --rose2:#e8bfc5; --leaf:#718c75; --leaf2:#c6d4bd;
+    --line:rgba(88,70,78,.16); --card:rgba(255,255,255,.66); --shadow:0 22px 70px rgba(83,56,69,.11);
+    --night:#111b2a; --night2:#1b2b3b; --nightink:#f3edf0; --nightmuted:#c1b9c4;
+    --serif:Georgia,'Times New Roman',serif; --sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;transition:background .7s,color .7s;overflow-x:hidden}
+  body[data-theme="night"]{background:var(--night);color:var(--nightink);--paper:var(--night);--paper2:var(--night2);--ink:var(--nightink);--muted:var(--nightmuted);--line:rgba(230,220,235,.16);--card:rgba(29,43,61,.76);--shadow:0 22px 70px rgba(0,0,0,.24);--rose:#e7aab8;--rose2:#b97d98;--leaf:#a2bea1;--leaf2:#476951}
+  a{color:inherit}
+  button{font:inherit}
+  .grain{position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+  .topbar{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,5vw,70px);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .brand{display:flex;align-items:center;gap:10px}.brand-mark{color:var(--rose);font-size:1.2rem}
+  .theme-toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer;letter-spacing:.08em;backdrop-filter:blur(12px)}
+  .theme-toggle:hover,.theme-toggle:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+  .hero{min-height:100svh;position:relative;display:grid;place-items:center;padding:110px 22px 85px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.75),transparent 56%),linear-gradient(155deg,var(--paper),var(--paper2))}
+  body[data-theme="night"] .hero{background:radial-gradient(ellipse at 52% 38%,rgba(83,112,139,.25),transparent 55%),linear-gradient(155deg,#111b2a,#1a293b)}
+  .hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(189,126,141,.24);border-radius:50%;width:min(72vw,650px);aspect-ratio:1;z-index:-1}
+  .hero:after{width:min(90vw,820px);border-color:rgba(113,140,117,.18)}
+  .hero-inner{max-width:850px;text-align:center;position:relative;z-index:2}
+  .eyebrow{font-size:.73rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin:0 0 20px}
+  h1,h2,h3{font-family:var(--serif);font-weight:400}
+  h1{font-size:clamp(3.2rem,9vw,7.2rem);line-height:.98;letter-spacing:-.055em;margin:0;color:var(--ink)}
+  h1 span{display:block;color:var(--rose);font-style:italic;font-size:.76em;margin-top:14px;letter-spacing:-.035em}
+  .hero-sub{max-width:520px;margin:27px auto 0;color:var(--muted);font-family:var(--serif);font-size:clamp(1.05rem,2vw,1.28rem)}
+  .hero-date{margin:34px 0 0;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .scroll-cue{display:inline-flex;align-items:center;gap:12px;margin-top:46px;text-decoration:none;color:var(--muted);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+  .scroll-cue:after{content:"↓";font-size:1rem;color:var(--rose);animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(5px)}}
+  .petal{position:absolute;width:13px;height:19px;border-radius:90% 8% 90% 8%;background:linear-gradient(145deg,#fff7f5,#d997a7);opacity:.55;animation:drift 18s linear infinite;z-index:1}
+  .p1{left:12%;top:18%;transform:rotate(22deg)}.p2{right:14%;top:28%;animation-delay:-7s;transform:rotate(75deg)}.p3{left:22%;bottom:17%;animation-delay:-11s;transform:rotate(140deg)}.p4{right:25%;bottom:12%;animation-delay:-3s;transform:rotate(220deg)}
+  @keyframes drift{0%{translate:0 -12px;rotate:0}50%{translate:18px 28px;rotate:100deg}100%{translate:-8px 70px;rotate:210deg}}
+  .branch{position:absolute;width:min(38vw,390px);opacity:.5;z-index:1;pointer-events:none}.branch.left{left:-45px;top:16%;transform:rotate(-12deg)}.branch.right{right:-54px;bottom:8%;transform:scaleX(-1) rotate(-9deg)}
+  .section{padding:110px 22px;position:relative}.section-inner{max-width:1050px;margin:auto}.section-kicker{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}.section-title{font-size:clamp(2.3rem,5vw,4.4rem);line-height:1.05;letter-spacing:-.04em;margin:0 0 16px}.section-intro{color:var(--muted);max-width:610px;margin:0 0 40px;font-family:var(--serif);font-size:1.14rem}
+  .blossom-section{background:linear-gradient(180deg,var(--paper2),var(--paper))}
+  .green-section{background:linear-gradient(180deg,var(--paper),color-mix(in srgb,var(--leaf2) 20%,var(--paper)))}
+  .moon-section{background:linear-gradient(180deg,var(--paper),#d9d9e5 150%)}
+  body[data-theme="night"] .blossom-section{background:linear-gradient(180deg,#1a293b,#172434)}
+  body[data-theme="night"] .green-section{background:linear-gradient(180deg,#172434,#142d2c)}
+  body[data-theme="night"] .moon-section{background:linear-gradient(180deg,#142333,#101827)}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+  .note-card{min-height:220px;text-align:left;padding:25px 24px;border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--shadow);color:var(--ink);cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .4s;backdrop-filter:blur(10px)}
+  .note-card:hover{transform:translateY(-5px);border-color:var(--rose)}
+  .note-card:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+  .note-card .symbol{font-size:1.65rem;color:var(--rose);display:block;margin-bottom:23px}
+  .note-card .prompt{font-family:var(--serif);font-size:1.22rem;line-height:1.35;display:block}
+  .note-card .tap{display:block;margin-top:20px;color:var(--muted);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase}
+  .note-card .reveal{display:none;margin-top:18px;color:var(--muted);font-family:var(--serif);font-size:1.02rem;line-height:1.55}
+  .note-card[aria-expanded="true"] .reveal{display:block;animation:fadein .45s ease}
+  .note-card[aria-expanded="true"] .tap{display:none}
+  @keyframes fadein{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .garden-art{position:absolute;right:3%;top:3%;width:210px;opacity:.24;pointer-events:none}
+  .garden-strip{margin-top:45px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted);font-family:var(--serif);font-style:italic}
+  .moon-section{overflow:hidden}
+  .moon-art{position:absolute;width:min(46vw,460px);right:-95px;top:40px;opacity:.28;pointer-events:none}
+  .stars{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:700px;margin:42px auto 0;position:relative}
+  .star-button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:50%;width:clamp(48px,8vw,76px);aspect-ratio:1;margin:auto;cursor:pointer;font-size:1.35rem;transition:transform .25s,background .25s}
+  .star-button:hover,.star-button[aria-pressed="true"]{transform:scale(1.13);background:rgba(189,126,141,.16);border-color:var(--rose)}
+  .star-button:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+  .star-note{min-height:80px;max-width:660px;margin:28px auto 0;text-align:center;color:var(--muted);font-family:var(--serif);font-size:clamp(1.1rem,2.6vw,1.45rem)}
+  .letter-section{padding:110px 22px 120px;background:linear-gradient(180deg,#e5e2e8,var(--paper2));}
+  body[data-theme="night"] .letter-section{background:linear-gradient(180deg,#101827,#152234)}
+  .letter-wrap{max-width:790px;margin:auto;position:relative}
+  .letter-card{padding:clamp(28px,6vw,62px);border:1px solid var(--line);border-radius:26px;background:var(--card);box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+  .letter-card h2{font-size:clamp(2.3rem,5vw,4rem);margin:0 0 10px;line-height:1.08}
+  .letter-meta{color:var(--muted);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:36px}
+  .letter-card p{font-family:var(--serif);font-size:1.08rem;line-height:1.9;color:var(--ink);margin:0 0 20px}
+  .letter-card .signoff{margin-top:32px;color:var(--rose);font-style:italic;font-size:1.35rem}
+  .letter-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .quiet-button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:11px 17px;cursor:pointer;font-size:.78rem;letter-spacing:.08em}
+  .quiet-button:hover{border-color:var(--rose);background:var(--card)}
+  .footer{padding:36px 22px 48px;text-align:center;color:var(--muted);background:var(--paper);font-family:var(--serif);font-style:italic}
+  .footer .seal{font-size:1.35rem;color:var(--rose);display:block;margin-bottom:8px}
+  .small-note{font-size:.78rem;color:var(--muted);text-align:center;margin-top:16px}
+  .petal-svg{width:100%;height:auto}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}.note-card{min-height:0}.branch{width:52vw;opacity:.32}.branch.left{left:-75px}.branch.right{right:-95px}.garden-art{width:130px;right:-20px}.moon-art{width:60vw;right:-100px;top:10px}.section{padding:82px 20px}.stars{gap:6px}.star-button{width:48px}.topbar{padding:17px 17px}.brand{font-size:.65rem}.hero{min-height:92svh}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body data-theme="day">
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">✧</span><span>a small place for a new year</span></div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to moonlight theme">☾ &nbsp; moonlight</button>
+</header>
+<main>
+<section class="hero" id="top">
+  <span class="petal p1" aria-hidden="true"></span><span class="petal p2" aria-hidden="true"></span><span class="petal p3" aria-hidden="true"></span><span class="petal p4" aria-hidden="true"></span>
+  <svg class="branch left" viewBox="0 0 360 460" fill="none" aria-hidden="true">
+    <path d="M18 430C102 332 89 236 192 155C244 114 284 67 323 14" stroke="#718c75" stroke-width="3" stroke-linecap="round"/>
+    <path d="M121 310C72 280 47 238 48 192M183 168C141 139 126 100 142 65M235 112C276 110 302 87 313 52" stroke="#718c75" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#d99aaa"><ellipse cx="48" cy="190" rx="9" ry="20" transform="rotate(-30 48 190)"/><ellipse cx="65" cy="205" rx="9" ry="19" transform="rotate(55 65 205)"/><ellipse cx="141" cy="65" rx="8" ry="18" transform="rotate(-12 141 65)"/><ellipse cx="157" cy="79" rx="8" ry="18" transform="rotate(58 157 79)"/><ellipse cx="313" cy="52" rx="9" ry="18" transform="rotate(38 313 52)"/><ellipse cx="294" cy="63" rx="8" ry="17" transform="rotate(-54 294 63)"/></g>
+    <g fill="#f4d9df"><circle cx="57" cy="177" r="6"/><circle cx="151" cy="52" r="5"/><circle cx="304" cy="39" r="5"/></g>
+  </svg>
+  <svg class="branch right" viewBox="0 0 360 460" fill="none" aria-hidden="true">
+    <path d="M18 430C102 332 89 236 192 155C244 114 284 67 323 14" stroke="#718c75" stroke-width="3" stroke-linecap="round"/>
+    <path d="M121 310C72 280 47 238 48 192M183 168C141 139 126 100 142 65M235 112C276 110 302 87 313 52" stroke="#718c75" stroke-width="2" stroke-linecap="round"/>
+    <g fill="#d99aaa"><ellipse cx="48" cy="190" rx="9" ry="20" transform="rotate(-30 48 190)"/><ellipse cx="65" cy="205" rx="9" ry="19" transform="rotate(55 65 205)"/><ellipse cx="141" cy="65" rx="8" ry="18" transform="rotate(-12 141 65)"/><ellipse cx="157" cy="79" rx="8" ry="18" transform="rotate(58 157 79)"/></g>
+  </svg>
+  <div class="hero-inner">
+    <p class="eyebrow">January · 2027</p>
+    <h1>A new beginning<span>for Stella</span></h1>
+    <p class="hero-sub">For the small beginnings, the unexpected turns, and all the lovely things still waiting to be discovered.</p>
+    <p class="hero-date">one year · many little moments · room to grow</p>
+    <a class="scroll-cue" href="#blossoms">wander a little</a>
+  </div>
+</section>
+
+<section class="section blossom-section" id="blossoms">
+  <div class="section-inner">
+    <p class="section-kicker">I · the first light</p>
+    <h2 class="section-title">Some beginnings<br><em>arrive softly.</em></h2>
+    <p class="section-intro">Like a blossom opening without an announcement, a new beginning can be quiet and still be full of possibility. Tap a petal and find a little note.</p>
+    <div class="cards">
+      <button class="note-card" type="button" aria-expanded="false">
+        <span class="symbol">❀</span><span class="prompt">A little reminder</span><span class="tap">open this petal ↗</span>
+        <span class="reveal">You don't have to become someone else to be worthy of good things. There is already so much that is unmistakably you.</span>
+      </button>
+      <button class="note-card" type="button" aria-expanded="false">
+        <span class="symbol">✿</span><span class="prompt">For the days ahead</span><span class="tap">open this petal ↗</span>
+        <span class="reveal">May something lovely find you in an ordinary moment — a message, a new place, a laugh you didn't see coming.</span>
+      </button>
+      <button class="note-card" type="button" aria-expanded="false">
+        <span class="symbol">❋</span><span class="prompt">A thought to keep</span><span class="tap">open this petal ↗</span>
+        <span class="reveal">You are allowed to begin again gently. No grand announcement required. A small step is still a beginning.</span>
+      </button>
+    </div>
+    <div class="garden-strip"><span>梅 · ume, the plum blossom</span><span>벚꽃 · beotkkot, the cherry blossom</span><span>✧ a season of becoming ✧</span></div>
+  </div>
+</section>
+
+<section class="section green-section" id="growth">
+  <svg class="garden-art" viewBox="0 0 240 260" fill="none" aria-hidden="true">
+    <path d="M119 249C126 189 117 123 73 54M122 197C156 155 176 111 174 62M116 159C84 145 52 121 37 87" stroke="#718c75" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#7f9e7e"><ellipse cx="73" cy="57" rx="18" ry="37" transform="rotate(-35 73 57)"/><ellipse cx="174" cy="65" rx="17" ry="36" transform="rotate(20 174 65)"/><ellipse cx="43" cy="91" rx="15" ry="33" transform="rotate(-50 43 91)"/><ellipse cx="162" cy="145" rx="17" ry="34" transform="rotate(48 162 145)"/><ellipse cx="79" cy="151" rx="15" ry="32" transform="rotate(-65 79 151)"/></g>
+  </svg>
+  <div class="section-inner">
+    <p class="section-kicker">II · the living green</p>
+    <h2 class="section-title">Growing takes<br><em>its own time.</em></h2>
+    <p class="section-intro">Some things grow where nobody can see them first. Roots, patience, courage, new ideas. Tap a leaf for a thought about the year ahead.</p>
+    <div class="cards">
+      <button class="note-card" type="button" aria-expanded="false">
+        <span class="symbol" style="color:var(--leaf)">❧</span><span class="prompt">When things feel new</span><span class="tap">turn over a leaf ↗</span>
+        <span class="reveal">You don't need the whole map. Sometimes it is enough to take the next kind, curious step and see what the path teaches you.</span>
+      </button>
+      <button class="note-card" type="button" aria-expanded="false">
+        <span class="symbol" style="color:var(--leaf)">⌁</span><span class="prompt">A little room</span><span class="tap">turn over a leaf ↗</span>
+        <span class="reveal">May you have room to change your mind, discover something unexpected, and grow in ways that feel true to you.</span>
+      </button>
+      <button class="note-card" type="button" aria-expanded="false">
+        <span class="symbol" style="color:var(--leaf)">❋</span><span class="prompt">On ordinary days</span><span class="tap">turn over a leaf ↗</span>
+        <span class="reveal">Not every day needs to be remarkable. A slow morning, familiar food, music, and a little laughter can be enough.</span>
+      </button>
+    </div>
+    <div class="garden-strip"><span>生 · sei, life</span><span>新芽 · shinme, a new sprout</span><span>gently, at your own pace</span></div>
+  </div>
+</section>
+
+<section class="section moon-section" id="moonlight">
+  <svg class="moon-art" viewBox="0 0 440 440" fill="none" aria-hidden="true">
+    <circle cx="220" cy="220" r="148" fill="#f5e5c8" opacity=".7"/>
+    <circle cx="276" cy="177" r="145" fill="#d9d9e5"/>
+    <g fill="#fff" opacity=".8"><circle cx="63" cy="83" r="3"/><circle cx="355" cy="87" r="2.5"/><circle cx="364" cy="298" r="3"/><circle cx="90" cy="330" r="2"/><path d="M135 58l4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11z"/><path d="M346 186l3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8z"/></g>
+  </svg>
+  <div class="section-inner">
+    <p class="section-kicker">III · under the same sky</p>
+    <h2 class="section-title">For the quieter<br><em>hours, too.</em></h2>
+    <p class="section-intro">The moon doesn't hurry across the sky. Choose a star. Each one has a small wish for you.</p>
+    <div class="stars" role="group" aria-label="Choose a star to reveal a wish">
+      <button class="star-button" type="button" data-note="May you find people with whom you can be entirely yourself — no performance, no pretending.">✦</button>
+      <button class="star-button" type="button" data-note="May the places you haven't seen yet give you stories you will be glad to remember.">✧</button>
+      <button class="star-button" type="button" data-note="May you be gentle with yourself on the days when the answers take their time.">⋆</button>
+      <button class="star-button" type="button" data-note="May laughter find its way into the most ordinary corners of your year.">✦</button>
+      <button class="star-button" type="button" data-note="And when the world feels loud, may you find a little quiet in which to breathe and begin again.">✧</button>
+    </div>
+    <p class="star-note" id="starNote" aria-live="polite">Pick a little light above. There's no particular order.</p>
+  </div>
+</section>
+
+<section class="letter-section" id="letter">
+  <div class="letter-wrap">
+    <div class="letter-card">
+      <p class="section-kicker">a note, from me to you</p>
+      <h2>Dear Stella,</h2>
+      <div class="letter-meta">January 1, 2027 · written with care</div>
+      <p>Happy New Year, my lady.</p>
+      <p>I wanted to make you something rather than try to fit everything into one message. I hope this little place feels like a quiet walk through three parts of a year: the softness of a beginning, the patient work of growing, and the calm of looking up at the night sky.</p>
+      <p>I've wondered what it is, exactly, that made me fall for you. I don't think there's one perfect answer. It's in the little things: your humour, your kindness, the way you think, the way you look at a situation from an angle I might never have considered. I'm drawn to your mind as much as I'm drawn to you, and I'm curious to keep learning how you see the world.</p>
+      <p>I know a person can never be completely figured out. We change as we live, learn, meet new people and experience new things. I wouldn't want to turn you into a finished picture in my head. I'd rather keep being curious about the person you are becoming, while giving you room to be that person freely.</p>
+      <p>You have a warmth that feels like home to me. I miss our conversations, and I noticed the quiet when we couldn't reach each other in the usual way. I know losing access to your account may have been frustrating. I hope you remember that your worth was never held in a username, a follower count, or a screen. What matters to me is you — your character, your thoughts, your individuality, and all the small things that make you Stella.</p>
+      <p>I also want to own my part in the difficult moments we've had. My reactions are mine to manage. I'm sorry for adding noise when what you needed was peace. I'm working on pausing before I respond, keeping private things private, listening properly, and speaking with care even when something is difficult. You don't have to manage that work for me, and you don't owe me reassurance. I want the change to show in what I do.</p>
+      <p>I don't think closeness means never disagreeing or always knowing the perfect thing to say. To me, it means being able to be honest, to listen without trying to win, to respect each other's boundaries, and to repair what we can when we get things wrong. It means making room for two people to keep growing, not asking either person to become smaller.</p>
+      <p>As this year unfolds, I hope we get to share the grand moments and the ordinary ones: new discoveries, silly conversations, peaceful evenings, different opinions, laughter, and the little details that make a day memorable. We don't have to know exactly what every page will hold. We can meet it with curiosity, patience and kindness, one page at a time.</p>
+      <p>I care about you, Stella. I love you, and I want to show that in ways that are steady and thoughtful — not only through words, but through respect, patience, honesty and the way I treat you. I'm grateful our paths crossed, and I'm glad I get to know you.</p>
+      <p>May 2027 bring you new places to explore, good people beside you, room to grow, and moments that make you quietly happy. And on the days when the year feels less gentle, I hope you remember that you don't have to have everything worked out all at once.</p>
+      <p class="signoff">With love,<br>Shaun</p>
+    </div>
+    <div class="letter-controls">
+      <button class="quiet-button" type="button" id="copyLinkText">copy a small New Year wish</button>
+      <button class="quiet-button" type="button" id="backTop">return to the beginning ↑</button>
+    </div>
+    <p class="small-note" id="copyStatus" aria-live="polite">Read it in your own time. No hurry.</p>
+  </div>
+</section>
+</main>
+<footer class="footer"><span class="seal">✧ ☾ ❀</span>May the year open gently.</footer>
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    const isNight = document.body.dataset.theme !== 'night';
+    document.body.dataset.theme = isNight ? 'night' : 'day';
+    themeToggle.innerHTML = isNight ? '☼ &nbsp; daylight' : '☾ &nbsp; moonlight';
+    themeToggle.setAttribute('aria-label', isNight ? 'Switch to daylight theme' : 'Switch to moonlight theme');
+  });
+  document.querySelectorAll('.note-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const open = card.getAttribute('aria-expanded') === 'true';
+      card.setAttribute('aria-expanded', String(!open));
+    });
+  });
+  const starNote = document.getElementById('starNote');
+  document.querySelectorAll('.star-button').forEach(star => {
+    star.addEventListener('click', () => {
+      document.querySelectorAll('.star-button').forEach(s => s.setAttribute('aria-pressed','false'));
+      star.setAttribute('aria-pressed','true');
+      starNote.textContent = star.dataset.note;
+    });
+  });
+  document.getElementById('backTop').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+  document.getElementById('copyLinkText').addEventListener('click', async () => {
+    const text = 'May 2027 bring you new places to explore, good people beside you, room to grow, and moments that make you quietly happy. No need to have everything worked out all at once. Happy New Year, Stella. — Shaun';
+    const status = document.getElementById('copyStatus');
+    try { await navigator.clipboard.writeText(text); status.textContent = 'A little New Year wish has been copied.'; }
+    catch(e) { status.textContent = text; }
+  });
+</script>
+</body>
+</html>
